@@ -398,7 +398,7 @@ RAMOS, Marcus Vinícius Midena; JOSÉ NETO, João; VEGA, Ítalo Santiago. **Ling
 
 **Bibliotecas e placa:** [LVGL](https://github.com/lvgl/lvgl) · [Raspberry Pi Pico SDK](https://github.com/raspberrypi/pico-sdk) · [BitDogLab](https://github.com/BitDogLab/BitDogLab)
 
-**Uso de IA:** a resolução e o programa tiveram apoio do Claude (Anthropic) e de um assistente de IA no VS Code. As respostas foram conferidas à mão, na placa e pelos testes do computador.
+**Uso de IA:** Para a elaboração deste trabalho, utilizou-se o Gemini Education (versão Plus) como suporte na redação textual e na interpretação dos enunciados das cinco questões propostas. Adicionalmente, empregou-se o assistente Claude Opus 5.5 (Anthropic, 2026) no desenvolvimento do programa para a placa BitDogLab, especificamente na estruturação da lógica e na conversão das telas para a biblioteca LVGL. Ressalta-se, contudo, que todas as questões foram resolvidas priorizando os métodos ensinados pelo professor em sala de aula.
 
 ---
 
