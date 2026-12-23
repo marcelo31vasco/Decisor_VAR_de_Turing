@@ -1,0 +1,42 @@
+;
+; Envia os bits para os LEDs WS2812 da matriz 5x5 da BitDogLab (800 kHz).
+; Baseado no exemplo ws2812.pio do pico-examples (Raspberry Pi, licença BSD-3-Clause).
+;
+
+.program ledsWs2812
+.side_set 1
+
+.define public tempo1 3
+.define public tempo2 3
+.define public tempo3 4
+
+.wrap_target
+cicloBit:
+    out x, 1        side 0 [tempo3 - 1] ; nível baixo entre os bits
+    jmp !x enviarZero side 1 [tempo1 - 1] ; todo bit começa em nível alto
+enviarUm:
+    jmp cicloBit    side 1 [tempo2 - 1] ; bit 1: continua alto
+enviarZero:
+    nop             side 0 [tempo2 - 1] ; bit 0: desce antes
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+static inline void inicializarProgramaLedsWs2812(PIO pio, uint maquina, uint posicao, uint pino, float frequencia)
+{
+    pio_gpio_init(pio, pino);
+    pio_sm_set_consecutive_pindirs(pio, maquina, pino, 1, true);
+
+    pio_sm_config configuracao = ledsWs2812_program_get_default_config(posicao);
+    sm_config_set_sideset_pins(&configuracao, pino);
+    sm_config_set_out_shift(&configuracao, false, true, 24);  /* 24 bits por LED (verde, vermelho, azul) */
+    sm_config_set_fifo_join(&configuracao, PIO_FIFO_JOIN_TX);
+
+    const int ciclosPorBit = ledsWs2812_tempo1 + ledsWs2812_tempo2 + ledsWs2812_tempo3;
+    sm_config_set_clkdiv(&configuracao, clock_get_hz(clk_sys) / (frequencia * ciclosPorBit));
+
+    pio_sm_init(pio, maquina, posicao, &configuracao);
+    pio_sm_set_enabled(pio, maquina, true);
+}
+%}
