@@ -1,0 +1,2 @@
+# Decisor_VAR_de_Turing
+Decisor_VAR_de_Turing
