@@ -15,7 +15,7 @@ Simulação da Questão 5 da Prova Lista 03 de Teoria da Computação (PPGCOMP/U
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-FFD400)](LICENSE)
 
 <!-- Troque LINK_DO_VIDEO pelo link do YouTube (deixe o vídeo como "Não listado" ou "Público") -->
-[**▶ Vídeo da defesa**](LINK_DO_VIDEO) · [Como o VAR decide](#como-o-var-decide) · [Telas](#as-telas) · [Compilar](#como-compilar-e-gravar)
+[**▶ Vídeo da defesa**](https://www.youtube.com/watch?v=rdE2-Ey4tzs) · [Como o VAR decide](#como-o-var-decide) · [Telas](#as-telas) · [Compilar](#como-compilar-e-gravar)
 
 </div>
 
